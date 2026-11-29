@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/deepseek-ai/deepseek-harness.git",
-  "commit": "4b399c39a6d1479cd84ca591b4d7c88e24d38a96",
-  "version": "0.2.3-alpha.2",
-  "tag": "dsh-v0.2.3-alpha.2",
+  "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+  "version": "0.2.3-alpha.3",
+  "tag": "dsh-v0.2.3-alpha.3",
   "target": "win-x64",
   "appId": "io.github.changyinliangbaikai.dsh-desktop.native",
   "presets": [
@@ -13,25 +13,25 @@
   "embeddedPlugins": [
     {
       "name": "dsh-offline-plugin-installer",
-      "version": "0.10.0",
-      "archive": "dsh-offline-plugin-installer-0.10.0.tgz",
-      "integrity": "sha512-bqc2vWT5QRyHB/4Wkyxtz+KPM+uYKG/Q59EMBKdZmTYGaxD4fW40Bp7bBjpRl45oJG2MSNp0+0qEz068DwAyIw==",
+      "version": "0.11.0",
+      "archive": "dsh-offline-plugin-installer-0.11.0.tgz",
+      "integrity": "sha512-Uj1O2IokhtxVPhOBkAitBZjhJiTD/yiYAcVXdBbDeD7i/IEeXsP0nVKE74OTT3U5bdA9Kmf71CAKiFoFNg0ptg==",
       "profile": "desktop"
     }
   ],
   "sourceStatus": "tagged-release",
   "officeKit": {
-    "version": "0.2.3",
-    "integrity": "sha512-MbpucYPrZpeec/smy7u8Z066JeQU6lMVK6A1oysUv1R/OATDvtlVmrsIlfcIz6bVbfJVpgregIK86dOdat9qdA==",
-    "entrySha256": "8e8003c76fde812d90f64e486f2e9d7b40370def6c2bcb305996f0e316cec50b",
+    "version": "0.2.4",
+    "integrity": "sha512-M2K0fTAKcyM8rGW9iMnZsbuQoHeVtAEwKhrDN1TppOlAufBO9BJte8egddEKHEir4CjwN7Cakpy8p7zSov3dlQ==",
+    "entrySha256": "26f584e0522be56ca8dfbea381f540ce872b2b3f654ce861859d3b28b8788122",
     "windowsEngine": {
       "name": "@deepseek-ai/libreoffice-kit-win32-x64",
-      "version": "0.2.3",
-      "integrity": "sha512-GMW+m/09Ts0m4gRUjIckeRN48OVYgJI7aLG1uoUHcG3LRPDsKnsyeRo+BSQn8rh4CmWtJg5c6qtl0uSW7b9zEg==",
+      "version": "0.2.4",
+      "integrity": "sha512-EbiIjU6pJGO+q2AlVved985IenoPCkIzcM8850nmxarq3BuY8TBAIVUaHlP1cypaQd+mJ3H8gTvANF6Wdptwpg==",
       "executable": "bin/dsoffice.exe",
-      "executableSha256": "c9597966fe8db459e2d1cc0fefe5c070f10957349c4dd3daab211219eb75f933"
+      "executableSha256": "4b6532654685229c61f54d843ed80f6c1736bce053aed4761a8bd10b2e2c6ef3"
     }
   },
-  "npmIntegrity": "sha512-mi5hq96nk5x6HPU6gkcHSUZEKs0/xoyd8MV7GCTDpULYlcJVIUkfn5JiNv+UAMaV22VO4VQwbLWnjkFBV5b/ig==",
+  "npmIntegrity": "sha512-oyhEaAD52NzCU+rCW8yTTKnMh8K1OaG0y6CEf3pY9HWslwwlnCnDkstk2WmeIi51ByTZOoROQdUBrV4VRcAttg==",
   "nodeMinimum": "24.22.3"
 }

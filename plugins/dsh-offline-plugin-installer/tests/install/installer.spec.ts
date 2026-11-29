@@ -14,8 +14,8 @@ const policy: ArchivePolicy = {
   maxUploadBytes: 1024 * 1024,
   maxExpandedBytes: 2 * 1024 * 1024,
   maxArchiveEntries: 100,
-  expectedHarnessVersion: '0.2.3-alpha.2',
-  expectedCordisVersion: '4.2.0-alpha.1',
+  expectedHarnessVersion: '0.2.3-alpha.3',
+  expectedCordisVersion: '4.2.0-alpha.2',
   allowedPackagePrefixes: [],
 }
 

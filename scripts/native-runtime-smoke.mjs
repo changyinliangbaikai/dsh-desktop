@@ -75,7 +75,7 @@ try {
       setup: async agentCtx => { await ctx.agentPresets.mount(agentCtx, id); },
     });
     try {
-      const names = ctx.tools.schemas(handle.agent).map(tool => tool.name);
+      const names = ctx.tools.getAll(handle.agent).map(tool => tool.name);
       assert.ok(!names.includes('web_search'), `${id} must not expose web_search`);
       if (id !== 'minimal') assert.ok(names.includes('web_fetch'), `${id} must preserve web_fetch`);
       evidence.push({ preset: id, webSearch: false, webFetch: names.includes('web_fetch'), tools: names.length });

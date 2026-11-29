@@ -54,7 +54,7 @@ function validateFile(
 export function OfflineInstallerPage(props: OfflineInstallerPageProps): ReactNode {
   const { installPackage, loadSession, t } = props
   const inputRef = useRef<HTMLInputElement>(null)
-  const installController = useRef<AbortController>()
+  const installController = useRef<AbortController | undefined>(undefined)
   const [sessionRequest, setSessionRequest] = useState(0)
   const [sessionState, setSessionState] = useState<SessionState>({ status: 'loading' })
   const [file, setFile] = useState<File>()

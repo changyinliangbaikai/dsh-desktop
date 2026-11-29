@@ -108,21 +108,31 @@ describe('packaging assets', () => {
     })))
   })
 
-  it('retains the original installer archive at the file dependency used by existing Linux Profiles', () => {
+  it('retains the installer archives referenced by existing Linux Profiles', () => {
     const packagingRoot = join(projectRoot, 'packaging')
     const manifest = JSON.parse(readFileSync(join(packagingRoot, 'linux-x64', 'runtime-manifest.json'), 'utf8'))
-    const originalArchive = 'dsh-offline-plugin-installer-0.9.0.tgz'
-    expect(manifest.embeddedPlugins.map((plugin: { archive: string }) => plugin.archive)).not.toContain(originalArchive)
-    expect(manifest.retainedPluginArchives).toHaveLength(1)
-    const [retained] = manifest.retainedPluginArchives
-    expect(retained).toMatchObject({
-      name: 'dsh-offline-plugin-installer',
-      version: '0.9.0',
-      tag: 'dsh-v0.2.1-rc.3',
-      archive: originalArchive,
-      integrity: 'sha512-Ma0QudmVgsNRr+YZj2Quo65ytVrvkK/h0rcdNGX9p6rYqcR/uT+Ht7vitIXkc2Jg/qFzREGT781Sg9soedN/ww==',
-    })
-    const archive = readFileSync(join(packagingRoot, 'plugins', originalArchive))
-    expect(`sha512-${createHash('sha512').update(archive).digest('base64')}`).toBe(retained.integrity)
+    const retained = [
+      {
+        name: 'dsh-offline-plugin-installer',
+        version: '0.9.0',
+        tag: 'dsh-v0.2.1-rc.3',
+        archive: 'dsh-offline-plugin-installer-0.9.0.tgz',
+        integrity: 'sha512-Ma0QudmVgsNRr+YZj2Quo65ytVrvkK/h0rcdNGX9p6rYqcR/uT+Ht7vitIXkc2Jg/qFzREGT781Sg9soedN/ww==',
+      },
+      {
+        name: 'dsh-offline-plugin-installer',
+        version: '0.10.0',
+        tag: 'dsh-v0.2.3-alpha.2',
+        archive: 'dsh-offline-plugin-installer-0.10.0.tgz',
+        integrity: 'sha512-bqc2vWT5QRyHB/4Wkyxtz+KPM+uYKG/Q59EMBKdZmTYGaxD4fW40Bp7bBjpRl45oJG2MSNp0+0qEz068DwAyIw==',
+      },
+    ]
+    expect(manifest.retainedPluginArchives).toEqual(retained)
+    const active = manifest.embeddedPlugins.map((plugin: { archive: string }) => plugin.archive)
+    for (const plugin of retained) {
+      expect(active).not.toContain(plugin.archive)
+      const archive = readFileSync(join(packagingRoot, 'plugins', plugin.archive))
+      expect(`sha512-${createHash('sha512').update(archive).digest('base64')}`).toBe(plugin.integrity)
+    }
   })
 })

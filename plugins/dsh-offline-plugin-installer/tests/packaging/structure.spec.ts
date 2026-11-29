@@ -24,7 +24,7 @@ describe('DSH offline installer package structure', () => {
   it('declares independent Host, Web client, patch, and exact peer surfaces', () => {
     expect(packageJson).toMatchObject({
       name: 'dsh-offline-plugin-installer',
-      version: '0.10.0',
+      version: '0.11.0',
       engines: { node: '^24.22.3 || >=26.13.1' },
       type: 'module',
       main: './lib/index.js',
@@ -43,9 +43,9 @@ describe('DSH offline installer package structure', () => {
     })
     expect(packageJson.dependencies).toBeUndefined()
     expect(packageJson.peerDependencies).toMatchObject({
-      '@deepseek-ai/cordis': '4.2.0-alpha.1',
-      '@deepseek-ai/dsh-app-boot': '0.2.3-alpha.2',
-      '@deepseek-ai/dsh-host-webserver': '0.2.3-alpha.2',
+      '@deepseek-ai/cordis': '4.2.0-alpha.2',
+      '@deepseek-ai/dsh-app-boot': '0.2.3-alpha.3',
+      '@deepseek-ai/dsh-host-webserver': '0.2.3-alpha.3',
     })
   })
 
@@ -79,7 +79,7 @@ describe('DSH offline installer package structure', () => {
     // package is needed only to build this plugin's TypeScript declarations.
     const slots = '@deepseek-ai/dsh-client-ui-slots'
     expect(packageJson.peerDependencies).not.toHaveProperty(slots)
-    expect(packageJson.devDependencies).toMatchObject({ [slots]: '0.2.3-alpha.2' })
+    expect(packageJson.devDependencies).toMatchObject({ [slots]: '0.2.3-alpha.3' })
     for (const entry of ['lib/index.js', 'lib/client.js']) {
       expect(readFileSync(join(projectRoot, entry), 'utf8')).not.toContain(slots)
     }
@@ -112,8 +112,8 @@ describe('DSH offline installer package structure', () => {
       'profile: web',
       'maxUploadBytes: 268435456',
       'installTimeoutMs: 300000',
-      'expectedHarnessVersion: 0.2.3-alpha.2',
-      'expectedCordisVersion: 4.2.0-alpha.1',
+      'expectedHarnessVersion: 0.2.3-alpha.3',
+      'expectedCordisVersion: 4.2.0-alpha.2',
     ]) expect(patch).toContain(fragment)
 
     const candidates = [

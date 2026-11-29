@@ -45,8 +45,12 @@ it('prepares unsigned native packages with matching local build provenance befor
     const calls = readFileSync(join(root, 'commands.jsonl'), 'utf8').trim().split('\n')
       .map(line => JSON.parse(line) as { args: string[]; cwd: string; env: Record<string, string> });
     expect(calls[0]?.args).toEqual(['run', 'build', '--profile', 'local']);
-    expect(calls[1]?.args.slice(0, 3)).toEqual(['exec', 'tsx', 'apps/desktop/scripts/pack-local-packages.ts']);
-    expect(calls[1]?.args).toContain(join(root, 'packed/packedDsh'));
+    expect(calls[1]).toMatchObject({
+      args: ['run', 'build:native', '--arch', 'x64'],
+      cwd: join(root, 'upstream/apps/desktop'),
+    });
+    expect(calls[2]?.args.slice(0, 3)).toEqual(['exec', 'tsx', 'apps/desktop/scripts/pack-local-packages.ts']);
+    expect(calls[2]?.args).toContain(join(root, 'packed/packedDsh'));
     expect(calls.slice(-3).map(call => call.args)).toEqual([
       ['run', 'prepare:runtime'], ['run', 'prepare:packages'],
       ['run', 'prepare:dsh', '--defer-runtime-smoke'],

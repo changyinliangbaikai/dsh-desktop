@@ -1,6 +1,6 @@
 # Native Windows desktop
 
-The Windows runtime pins Harness `dsh-v0.2.3-alpha.2` at `4b399c39a6d1479cd84ca591b4d7c88e24d38a96`.
+The Windows runtime pins Harness `dsh-v0.2.3-alpha.3` at `841f76d3c51966375ebed9b25512ebce4ac02079`.
 The upstream checkout, compiled native main.js and Host remain byte-identical.
 Upstream now owns Windows tray behavior, its first-close notice, explicit quit
 confirmation, complete Office package unpacking, and engine resolution. The
@@ -18,8 +18,8 @@ uses the original upstream preparation commands with the supported
 prepare:dsh --defer-runtime-smoke option. No upstream source is patched to skip a
 check. The final resource inventory and Office entry/engine hashes remain required.
 
-The offline installer `0.10.0` is shared with Linux. It pins Harness `0.2.3-alpha.2`
-and Cordis `4.2.0-alpha.1`. Its independent npm graph is checked with `npm ls`.
+The offline installer `0.11.0` is shared with Linux. It pins Harness `0.2.3-alpha.3`
+and Cordis `4.2.0-alpha.2`. Its independent npm graph is checked with `npm ls`.
 Rebuild older archives with exact Harness peers for this release.
 Its source and package retain ownership of all installation behavior.
 
@@ -50,7 +50,7 @@ The native Host and CLI supply that invocation; the offline plugin consumes only
 the public Profile package-manager contract. The final-layout smoke uses the same
 path and verifies offline installation after the move.
 
-Harness `0.2.3-alpha.2` uses Schemastery `3.20.0-alpha.1`. The installer uses the
+Harness `0.2.3-alpha.3` uses Schemastery `3.20.0-alpha.2`. The installer uses the
 public `settings.section` contribution and authenticated WebServer registration.
 Its package operations continue to enforce the new runtime's exact peers.
 
@@ -68,7 +68,9 @@ rows, so a changed upstream shape requires review before packaging.
 
 
 Unsigned preparation uses the unchanged upstream local build and local-package
-staging scripts. A regression runs the real downstream preparation orchestrator
+staging scripts. It builds the upstream shared-texture and frame-forwarding
+addons before assembly and matches their bytes in the final unpacked ASAR.
+A regression runs the real downstream preparation orchestrator
 with isolated command boundaries, checking build/pack provenance, stage order,
 target environment and the Office-smoke deferral. The native Profile smoke reads
 templates from the new public dsh-official-bundles package.
@@ -90,5 +92,5 @@ activation remain separate mandatory assertions. No owner principal is fabricate
 
 The build uses Node `24.22.3`. The final-layout gate reads the bundled Electron
 Node version and verifies its agreement with the runtime descriptor. Office Kit
-`0.2.3` publishes `bin/dsoffice.exe` as its engine. The gate checks that executable
+`0.2.4` publishes `bin/dsoffice.exe` as its engine. The gate checks that executable
 against the upstream prebuild manifest and the pinned digest.

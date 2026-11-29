@@ -111,7 +111,7 @@ jobs:
         id: native-cache
         uses: actions/cache/restore@v4
         with:
-          key: native-windows-2022-node${{ steps.upstream.outputs.node }}-pnpm11.28-local-v5-${{ steps.upstream.outputs.commit }}
+          key: native-windows-2022-node${{ steps.upstream.outputs.node }}-pnpm11.28-local-v6-${{ steps.upstream.outputs.commit }}
           path: |
             .artifacts/native-desktop/upstream/apps/desktop/lib
             .artifacts/native-desktop/upstream/apps/desktop/.desktop-build/targets/win-x64/dsh
@@ -122,7 +122,9 @@ jobs:
         run: pnpm run native:stage
       - name: Build upstream acceptance dependencies for a cached runtime
         if: steps.native-cache.outputs.cache-hit == 'true'
-        run: pnpm --dir ../.artifacts/native-desktop/upstream run build --profile local
+        run: |
+          pnpm --dir ../.artifacts/native-desktop/upstream run build --profile local
+          pnpm --dir ../.artifacts/native-desktop/upstream/apps/desktop run build:native --arch x64
       - name: Cache verified unmodified native preparation
         if: steps.native-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -156,8 +158,8 @@ jobs:
           $installed = Join-Path $root 'installed 中文'
           $env:DSH_HOME = Join-Path $root 'installer-profile'
           $previous = Join-Path $root 'previous-native06.exe'
-          Invoke-WebRequest 'https://github.com/changyinliangbaikai/dsh-desktop/releases/download/desktop-v0.6.0-native.5/Harness-Desktop-Intranet-0.6.0-native.5-x64.exe' -OutFile $previous
-          if ((Get-FileHash $previous -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'e0325115a0571665448e1cd2ab532de9302f7a97a0edbd00eeea8f3c5006d11f') { throw 'Previous release digest mismatch' }
+          Invoke-WebRequest 'https://github.com/changyinliangbaikai/dsh-desktop/releases/download/desktop-v0.6.0-native.6/Harness-Desktop-Intranet-0.6.0-native.6-x64.exe' -OutFile $previous
+          if ((Get-FileHash $previous -Algorithm SHA256).Hash.ToLowerInvariant() -ne '670b590a9c1ad2c1fd6b8ae8d61b76ad6e2f9bb31d4a85967cccdea9cea7d6bc') { throw 'Previous release digest mismatch' }
           $oldSetup = Start-Process -FilePath $previous -ArgumentList @('/S', "/D=$installed") -Wait -PassThru
           if ($oldSetup.ExitCode -ne 0) { throw 'Previous NSIS installation failed' }
           $setup = Start-Process -FilePath $installer[0].FullName -ArgumentList @('/S', "/D=$installed") -Wait -PassThru
@@ -257,7 +259,7 @@ jobs:
 
             Includes offline installer ${{ needs.package-windows.outputs.installer-version }} under Settings → Offline install. Rebuild plugin archives that target older exact Harness or Cordis versions. The upstream tray hides the window on close, restores it on click, and offers Exit. Both search providers and analytics are disabled by default. HTTP Web fetch remains available.
 
-            CI checks the installed upgrade from 0.6.0-native.5, offline CLI and authenticated plugin installation and restart, search-disabled presets, and native window close, restore and quit. The unchanged terminal launcher uses the bundled executable alias.
+            CI checks the installed upgrade from 0.6.0-native.6, offline CLI and authenticated plugin installation and restart, search-disabled presets, and native window close, restore and quit. The unchanged terminal launcher uses the bundled executable alias.
 
             Office resource hashes are verified. Word preview and conversion tests are opt-in. The Microsoft x64 Visual C++ v14 runtime is a separate prerequisite. The diagnostic ZIP and checksum list accompany the installer.
 

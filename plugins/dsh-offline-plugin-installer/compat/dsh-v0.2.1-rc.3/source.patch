@@ -1,7 +1,7 @@
-diff --git b/README.md a/README.md
-index 11e1ea8..abb966c 100644
---- b/README.md
-+++ a/README.md
+diff --git a/README.md b/README.md
+index af72868..abb966c 100644
+--- a/README.md
++++ b/README.md
 @@ -1,6 +1,6 @@
  # dsh-offline-plugin-installer
 
@@ -14,8 +14,8 @@ index 11e1ea8..abb966c 100644
 
  ## Supported stack
 
--- DeepSeek Harness `0.2.3-alpha.2`
--- Cordis `4.2.0-alpha.1`
+-- DeepSeek Harness `0.2.3-alpha.3`
+-- Cordis `4.2.0-alpha.2`
 -- Node `^24.22.3 || >=26.13.1`
 +- DeepSeek Harness `0.2.1-rc.3`
 +- Cordis `4.0.5`
@@ -23,7 +23,7 @@ index 11e1ea8..abb966c 100644
 
  All DSH and Cordis peer dependencies are exact. A different Harness baseline requires a new compatible plugin release and assembled-profile verification.
 
--Version `0.10.0` targets Harness `0.2.3-alpha.2`. Archives declaring older exact DSH peers must be rebuilt. No installer-storage migration is required. The configured Profile must match the active launcher Profile. Default installation uses the published `dsh-plugin-manager/operations` API shared by the official CLI, including its Profile lock and bundle reconciliation. Native Desktop supplies its own pnpm invocation through `profileContext`; no PATH pnpm or recursive Desktop Host launch is required. Both routes declare the WebServer's required authentication policy before applying the existing loopback, same-origin, and mutation-token checks.
+-Version `0.11.0` targets Harness `0.2.3-alpha.3`. Archives declaring older exact DSH peers must be rebuilt. No installer-storage migration is required. The configured Profile must match the active launcher Profile. Default installation uses the published `dsh-plugin-manager/operations` API shared by the official CLI, including its Profile lock and bundle reconciliation. Native Desktop supplies its own pnpm invocation through `profileContext`; no PATH pnpm or recursive Desktop Host launch is required. Both routes declare the WebServer's required authentication policy before applying the existing loopback, same-origin, and mutation-token checks.
 +Version `0.9.0` targets Harness `0.2.1-rc.3`. Archives declaring older exact DSH peers must be rebuilt. No installer-storage migration is required. The configured Profile must match the active launcher Profile. Default installation uses the published `dsh-plugin-manager/operations` API shared by the official CLI, including its Profile lock and bundle reconciliation. Native Desktop supplies its own pnpm invocation through `profileContext`; no PATH pnpm or recursive Desktop Host launch is required. Both routes also enforce the Host connection's authentication before the existing loopback/token checks.
 
  ## Bootstrap installation
@@ -31,7 +31,7 @@ index 11e1ea8..abb966c 100644
  The installer itself must be present in the Profile before its page can be used. Install a reviewed release archive through the official CLI, then restart the Profile:
 
  ```sh
--dsh plugin --profile web add ./dsh-offline-plugin-installer-0.10.0.tgz
+-dsh plugin --profile web add ./dsh-offline-plugin-installer-0.11.0.tgz
 +dsh plugin --profile web add ./dsh-offline-plugin-installer-0.9.0.tgz
  ```
 
@@ -49,7 +49,7 @@ index 11e1ea8..abb966c 100644
  - declare a valid lower-case npm package name, semantic version, Node engine range, Host `main`, `exports["."]`, and `dsh.bundle.patch`;
  - contain the declared Host entry and patch file;
  - expose `exports["./client"]` when it declares `dsh.client`;
--- require Cordis `4.2.0-alpha.1` and every declared `@deepseek-ai/dsh-*` peer at `0.2.3-alpha.2` exactly;
+-- require Cordis `4.2.0-alpha.2` and every declared `@deepseek-ai/dsh-*` peer at `0.2.3-alpha.3` exactly;
 +- require Cordis `4.0.5` and every declared `@deepseek-ai/dsh-*` peer at `0.2.1-rc.3` exactly;
  - contain no absolute/traversal paths, duplicate entries, links, device entries, or `preinstall`/`install`/`postinstall` scripts;
  - remain within the configured compressed bytes, expanded bytes, and entry-count ceilings.
@@ -58,8 +58,8 @@ index 11e1ea8..abb966c 100644
  | `maxStoredBytes` | 2 GiB | Retained plus incoming archive ceiling |
  | `installTimeoutMs` | 300,000 | DSH CLI deadline |
  | `maxCliOutputBytes` | 65,536 | Per-stream Host-only diagnostic tail |
--| `expectedHarnessVersion` | `0.2.3-alpha.2` | Exact accepted DSH peer version |
--| `expectedCordisVersion` | `4.2.0-alpha.1` | Exact accepted Cordis peer version |
+-| `expectedHarnessVersion` | `0.2.3-alpha.3` | Exact accepted DSH peer version |
+-| `expectedCordisVersion` | `4.2.0-alpha.2` | Exact accepted Cordis peer version |
 +| `expectedHarnessVersion` | `0.2.1-rc.3` | Exact accepted DSH peer version |
 +| `expectedCordisVersion` | `4.0.5` | Exact accepted Cordis peer version |
  | `allowedPackagePrefixes` | `[]` | Optional package-name prefix allowlist |
@@ -88,23 +88,23 @@ index 11e1ea8..abb966c 100644
 +retired `tools.mode` / `DSH_TOOLS_MODE` overrides must follow the current
 +executor-plugin and native/PTC preset configuration. This installer does not
 +consume those retired interfaces or add a separate execution policy.
-diff --git b/cordis.patch.yml a/cordis.patch.yml
-index 65c66e2..3b61bdf 100644
---- b/cordis.patch.yml
-+++ a/cordis.patch.yml
+diff --git a/cordis.patch.yml b/cordis.patch.yml
+index 869eb2f..3b61bdf 100644
+--- a/cordis.patch.yml
++++ b/cordis.patch.yml
 @@ -12,6 +12,6 @@
          maxStoredBytes: 2147483648
          installTimeoutMs: 300000
          maxCliOutputBytes: 65536
--        expectedHarnessVersion: 0.2.3-alpha.2
--        expectedCordisVersion: 4.2.0-alpha.1
+-        expectedHarnessVersion: 0.2.3-alpha.3
+-        expectedCordisVersion: 4.2.0-alpha.2
 +        expectedHarnessVersion: 0.2.1-rc.3
 +        expectedCordisVersion: 4.0.5
          allowedPackagePrefixes: []
-diff --git b/docs/architecture.md a/docs/architecture.md
+diff --git a/docs/architecture.md b/docs/architecture.md
 index 92d80aa..e49c887 100644
---- b/docs/architecture.md
-+++ a/docs/architecture.md
+--- a/docs/architecture.md
++++ b/docs/architecture.md
 @@ -4,7 +4,7 @@
 
  ```mermaid
@@ -114,10 +114,10 @@ index 92d80aa..e49c887 100644
    Routes[Loopback Host routes]
    Validator[Streaming tarball validator]
    Store[Profile-local archive store]
-diff --git b/docs/development.md a/docs/development.md
+diff --git a/docs/development.md b/docs/development.md
 index e8a51fa..e857f45 100644
---- b/docs/development.md
-+++ a/docs/development.md
+--- a/docs/development.md
++++ b/docs/development.md
 @@ -16,7 +16,7 @@ npm run test:built
 
  The Host bundle keeps published DSH/Cordis services external and bundles the tar parser so the released installer has no runtime npm dependencies of its own. The browser bundle uses the DSH lazy-CJS module wrapper and leaves only React runtime imports external.
@@ -136,24 +136,24 @@ index e8a51fa..e857f45 100644
 
  Never retain real user packages, profile paths, tokens, or raw Host logs as repository evidence.
 
-diff --git b/docs/security.md a/docs/security.md
+diff --git a/docs/security.md b/docs/security.md
 index 02ea45c..e3452f7 100644
---- b/docs/security.md
-+++ a/docs/security.md
+--- a/docs/security.md
++++ b/docs/security.md
 @@ -31,4 +31,4 @@ Only one package operation may run. The default operation is the published imple
  - A trusted package publisher and distribution/signing procedure remain deployment responsibilities. SHA-256 is displayed for comparison but no signature format is imposed.
  - Windows process-tree behavior requires Windows CI and native acceptance.
  - A successful install does not prove that the installed plugin is safe, starts successfully after restart, or passes subjective UI review.
 -- Both routes declare WebServer authentication as required before the loopback and same-origin checks. Mutations additionally require the per-process installer token. The Web session supplies the authority-bound Harness cookie. Unauthenticated requests are refused before the session handler can issue a token. Network-exposed binding remains forbidden.
 +- Both routes require the active Host connection authentication, then loopback/same-origin checks. Mutations additionally require the per-process installer token. Native Desktop forwards its own authenticated Host cookie; arbitrary unauthenticated requests cannot retrieve the token. Network-exposed binding remains forbidden.
-diff --git b/package.json a/package.json
-index 2427dbf..baacf0c 100644
---- b/package.json
-+++ a/package.json
+diff --git a/package.json b/package.json
+index 3e177bb..baacf0c 100644
+--- a/package.json
++++ b/package.json
 @@ -1,6 +1,6 @@
  {
    "name": "dsh-offline-plugin-installer",
--  "version": "0.10.0",
+-  "version": "0.11.0",
 +  "version": "0.9.0",
    "description": "A loopback-only DeepSeek Harness Web plugin for validating and installing offline plugin tarballs into the active profile.",
    "type": "module",
@@ -167,18 +167,18 @@ index 2427dbf..baacf0c 100644
    },
    "dsh": {
      "bundle": {
-@@ -68,24 +68,25 @@
+@@ -68,38 +68,40 @@
      }
    },
    "peerDependencies": {
--    "@deepseek-ai/cordis": "4.2.0-alpha.1",
--    "@deepseek-ai/dsh-app-boot": "0.2.3-alpha.2",
--    "@deepseek-ai/dsh-client-locale": "0.2.3-alpha.2",
--    "@deepseek-ai/dsh-client-ui-renderer": "0.2.3-alpha.2",
--    "@deepseek-ai/dsh-client-ui-settings": "0.2.3-alpha.2",
--    "@deepseek-ai/dsh-host-webserver": "0.2.3-alpha.2",
--    "@deepseek-ai/schemastery": "3.20.0-alpha.1",
--    "@deepseek-ai/dsh-plugin-manager": "0.2.3-alpha.2"
+-    "@deepseek-ai/cordis": "4.2.0-alpha.2",
+-    "@deepseek-ai/dsh-app-boot": "0.2.3-alpha.3",
+-    "@deepseek-ai/dsh-client-locale": "0.2.3-alpha.3",
+-    "@deepseek-ai/dsh-client-ui-renderer": "0.2.3-alpha.3",
+-    "@deepseek-ai/dsh-client-ui-settings": "0.2.3-alpha.3",
+-    "@deepseek-ai/dsh-host-webserver": "0.2.3-alpha.3",
+-    "@deepseek-ai/schemastery": "3.20.0-alpha.2",
+-    "@deepseek-ai/dsh-plugin-manager": "0.2.3-alpha.3"
 +    "@deepseek-ai/cordis": "4.0.5",
 +    "@deepseek-ai/dsh-app-boot": "0.2.1-rc.3",
 +    "@deepseek-ai/dsh-client-locale": "0.2.1-rc.3",
@@ -190,14 +190,14 @@ index 2427dbf..baacf0c 100644
 +    "@deepseek-ai/dsh-client-connection": "0.2.1-rc.3"
    },
    "devDependencies": {
--    "@deepseek-ai/cordis": "4.2.0-alpha.1",
--    "@deepseek-ai/dsh-app-boot": "0.2.3-alpha.2",
--    "@deepseek-ai/dsh-client-locale": "0.2.3-alpha.2",
--    "@deepseek-ai/dsh-client-ui-renderer": "0.2.3-alpha.2",
--    "@deepseek-ai/dsh-client-ui-settings": "0.2.3-alpha.2",
--    "@deepseek-ai/dsh-client-ui-slots": "0.2.3-alpha.2",
--    "@deepseek-ai/dsh-host-webserver": "0.2.3-alpha.2",
--    "@deepseek-ai/schemastery": "3.20.0-alpha.1",
+-    "@deepseek-ai/cordis": "4.2.0-alpha.2",
+-    "@deepseek-ai/dsh-app-boot": "0.2.3-alpha.3",
+-    "@deepseek-ai/dsh-client-locale": "0.2.3-alpha.3",
+-    "@deepseek-ai/dsh-client-ui-renderer": "0.2.3-alpha.3",
+-    "@deepseek-ai/dsh-client-ui-settings": "0.2.3-alpha.3",
+-    "@deepseek-ai/dsh-client-ui-slots": "0.2.3-alpha.3",
+-    "@deepseek-ai/dsh-host-webserver": "0.2.3-alpha.3",
+-    "@deepseek-ai/schemastery": "3.20.0-alpha.2",
 +    "@deepseek-ai/cordis": "4.0.5",
 +    "@deepseek-ai/dsh-app-boot": "0.2.1-rc.3",
 +    "@deepseek-ai/dsh-client-locale": "0.2.1-rc.3",
@@ -209,19 +209,30 @@ index 2427dbf..baacf0c 100644
      "@testing-library/dom": "^10.4.1",
      "@testing-library/react": "^16.1.0",
      "@types/node": "^24.10.1",
-@@ -100,6 +101,7 @@
+-    "@types/react": "~19.3.2",
+-    "@types/react-dom": "~19.3.0",
++    "@types/react": "~18.3.1",
++    "@types/react-dom": "~18.3.1",
+     "@types/tar-stream": "^3.1.4",
+     "@vitest/coverage-v8": "4.1.11",
+     "jsdom": "^27.0.1",
+-    "react": "^19.3.1",
+-    "react-dom": "^19.3.1",
++    "react": "^18.2.0",
++    "react-dom": "^18.2.0",
+     "tar-stream": "^3.1.7",
      "tsdown": "^0.22.14",
      "typescript": "^5.9.3",
      "vitest": "4.1.11",
--    "@deepseek-ai/dsh-plugin-manager": "0.2.3-alpha.2"
+-    "@deepseek-ai/dsh-plugin-manager": "0.2.3-alpha.3"
 +    "@deepseek-ai/dsh-plugin-manager": "0.2.1-rc.3",
 +    "@deepseek-ai/dsh-client-connection": "0.2.1-rc.3"
    }
  }
-diff --git b/src/client/OfflineInstallerPage.tsx a/src/client/OfflineInstallerPage.tsx
-index 851bc7d..634a67f 100644
---- b/src/client/OfflineInstallerPage.tsx
-+++ a/src/client/OfflineInstallerPage.tsx
+diff --git a/src/client/OfflineInstallerPage.tsx b/src/client/OfflineInstallerPage.tsx
+index 4a79734..634a67f 100644
+--- a/src/client/OfflineInstallerPage.tsx
++++ b/src/client/OfflineInstallerPage.tsx
 @@ -13,7 +13,7 @@ export interface OfflineInstallerPageInjected {
  }
 
@@ -231,7 +242,7 @@ index 851bc7d..634a67f 100644
    & PropsLocale<'settings.offlinePluginInstaller'>
    & InjectFace<OfflineInstallerPageInjected>
 
-@@ -50,7 +50,7 @@ function validateFile(
+@@ -50,11 +50,11 @@ function validateFile(
    return undefined
  }
 
@@ -240,10 +251,15 @@ index 851bc7d..634a67f 100644
  export function OfflineInstallerPage(props: OfflineInstallerPageProps): ReactNode {
    const { installPackage, loadSession, t } = props
    const inputRef = useRef<HTMLInputElement>(null)
-diff --git b/src/client/index.ts a/src/client/index.ts
+-  const installController = useRef<AbortController | undefined>(undefined)
++  const installController = useRef<AbortController>()
+   const [sessionRequest, setSessionRequest] = useState(0)
+   const [sessionState, setSessionState] = useState<SessionState>({ status: 'loading' })
+   const [file, setFile] = useState<File>()
+diff --git a/src/client/index.ts b/src/client/index.ts
 index dcfd010..3868f7f 100644
---- b/src/client/index.ts
-+++ a/src/client/index.ts
+--- a/src/client/index.ts
++++ b/src/client/index.ts
 @@ -1,4 +1,4 @@
 -/** Browser half: an offline installation page in Harness Settings. */
 +/** Browser half: an offline installation tab in the standard Plugins settings section. */
@@ -261,25 +277,25 @@ index dcfd010..3868f7f 100644
      id: 'offline-install',
      order: 20,
      label: () => t('tab'),
-diff --git b/src/config.ts a/src/config.ts
-index 0da95d2..9109050 100644
---- b/src/config.ts
-+++ a/src/config.ts
+diff --git a/src/config.ts b/src/config.ts
+index da73774..9109050 100644
+--- a/src/config.ts
++++ b/src/config.ts
 @@ -13,8 +13,8 @@ export const DEFAULT_CONFIG = Object.freeze({
    maxStoredBytes: 2 * 1024 * 1024 * 1024,
    installTimeoutMs: 5 * 60 * 1_000,
    maxCliOutputBytes: 64 * 1024,
--  expectedHarnessVersion: '0.2.3-alpha.2',
--  expectedCordisVersion: '4.2.0-alpha.1',
+-  expectedHarnessVersion: '0.2.3-alpha.3',
+-  expectedCordisVersion: '4.2.0-alpha.2',
 +  expectedHarnessVersion: '0.2.1-rc.3',
 +  expectedCordisVersion: '4.0.5',
    allowedPackagePrefixes: Object.freeze([]) as readonly string[],
  })
 
-diff --git b/src/index.ts a/src/index.ts
+diff --git a/src/index.ts b/src/index.ts
 index bc08fc2..13abab2 100644
---- b/src/index.ts
-+++ a/src/index.ts
+--- a/src/index.ts
++++ b/src/index.ts
 @@ -1,6 +1,7 @@
  import { randomBytes } from 'node:crypto'
  import type { Context } from '@deepseek-ai/cordis'
@@ -310,16 +326,16 @@ index bc08fc2..13abab2 100644
        `dsh-offline-plugin-installer:route:${route.path}`,
      )
    }
-diff --git b/tests/archive/inspect.spec.ts a/tests/archive/inspect.spec.ts
-index 03ab211..9469432 100644
---- b/tests/archive/inspect.spec.ts
-+++ a/tests/archive/inspect.spec.ts
+diff --git a/tests/archive/inspect.spec.ts b/tests/archive/inspect.spec.ts
+index fbd84d7..9469432 100644
+--- a/tests/archive/inspect.spec.ts
++++ b/tests/archive/inspect.spec.ts
 @@ -11,8 +11,8 @@ const POLICY: ArchivePolicy = {
    maxUploadBytes: 1024 * 1024,
    maxExpandedBytes: 2 * 1024 * 1024,
    maxArchiveEntries: 100,
--  expectedHarnessVersion: '0.2.3-alpha.2',
--  expectedCordisVersion: '4.2.0-alpha.1',
+-  expectedHarnessVersion: '0.2.3-alpha.3',
+-  expectedCordisVersion: '4.2.0-alpha.2',
 +  expectedHarnessVersion: '0.2.1-rc.3',
 +  expectedCordisVersion: '4.0.5',
    allowedPackagePrefixes: [],
@@ -329,7 +345,7 @@ index 03ab211..9469432 100644
      await expect(inspectArchive(current, defaults)).resolves.toMatchObject({ name: 'dsh-fixture-plugin' })
      const previous = join(directory, 'previous.tgz')
      await createArchive(previous, { manifest: fixtureManifest({ peerDependencies: {
--      '@deepseek-ai/cordis': '4.2.0-alpha.1',
+-      '@deepseek-ai/cordis': '4.2.0-alpha.2',
 +      '@deepseek-ai/cordis': '4.0.5',
        '@deepseek-ai/dsh-host-webserver': previousVersion,
      } }) })
@@ -338,15 +354,15 @@ index 03ab211..9469432 100644
        manifest: fixtureManifest({
          peerDependencies: {
            '@deepseek-ai/cordis': '4.0.0',
--          '@deepseek-ai/dsh-host-webserver': '0.2.3-alpha.2',
+-          '@deepseek-ai/dsh-host-webserver': '0.2.3-alpha.3',
 +          '@deepseek-ai/dsh-host-webserver': '0.2.1-rc.3',
          },
        }),
      })
-diff --git b/tests/client/apply.spec.ts a/tests/client/apply.spec.ts
+diff --git a/tests/client/apply.spec.ts b/tests/client/apply.spec.ts
 index e1bd600..091b16d 100644
---- b/tests/client/apply.spec.ts
-+++ a/tests/client/apply.spec.ts
+--- a/tests/client/apply.spec.ts
++++ b/tests/client/apply.spec.ts
 @@ -33,7 +33,7 @@ class TestSlots extends Service {
  }
 
@@ -365,10 +381,10 @@ index e1bd600..091b16d 100644
      expect((entry.options.label as () => string)()).toBe('离线安装')
      expect(document.head.querySelector('style[data-plugin-css="dsh-offline-plugin-installer"]')).not.toBeNull()
      expect(entry.options.inject).toBeTypeOf('function')
-diff --git b/tests/client/page.spec.tsx a/tests/client/page.spec.tsx
+diff --git a/tests/client/page.spec.tsx b/tests/client/page.spec.tsx
 index 11c17bd..942bf1f 100644
---- b/tests/client/page.spec.tsx
-+++ a/tests/client/page.spec.tsx
+--- a/tests/client/page.spec.tsx
++++ b/tests/client/page.spec.tsx
 @@ -25,7 +25,6 @@ function t(key: OfflineInstallerLocaleKey): string { return zh[key] }
 
  function props(overrides: Partial<OfflineInstallerPageProps> = {}): OfflineInstallerPageProps {
@@ -377,40 +393,40 @@ index 11c17bd..942bf1f 100644
      t,
      loadSession: () => Promise.resolve(session),
      installPackage: () => Promise.resolve(success),
-diff --git b/tests/config.spec.ts a/tests/config.spec.ts
-index 112489f..4269bb5 100644
---- b/tests/config.spec.ts
-+++ a/tests/config.spec.ts
+diff --git a/tests/config.spec.ts b/tests/config.spec.ts
+index a15b34f..4269bb5 100644
+--- a/tests/config.spec.ts
++++ b/tests/config.spec.ts
 @@ -25,8 +25,8 @@ describe('resolveConfig', () => {
      expect(result).toMatchObject({
        profile: 'web',
        archiveStoreDir: '.dsh-offline-plugin-packages',
--      expectedHarnessVersion: '0.2.3-alpha.2',
--      expectedCordisVersion: '4.2.0-alpha.1',
+-      expectedHarnessVersion: '0.2.3-alpha.3',
+-      expectedCordisVersion: '4.2.0-alpha.2',
 +      expectedHarnessVersion: '0.2.1-rc.3',
 +      expectedCordisVersion: '4.0.5',
      })
      expect(result.profileDir).toBe(join(home, 'profiles', 'web'))
      expect(result.archiveStorePath).toBe(join(result.profileDir, result.archiveStoreDir))
-diff --git b/tests/helpers/archive.ts a/tests/helpers/archive.ts
-index dc05424..654c640 100644
---- b/tests/helpers/archive.ts
-+++ a/tests/helpers/archive.ts
+diff --git a/tests/helpers/archive.ts b/tests/helpers/archive.ts
+index 40d1a12..654c640 100644
+--- a/tests/helpers/archive.ts
++++ b/tests/helpers/archive.ts
 @@ -29,8 +29,8 @@ export function fixtureManifest(overrides: Record<string, unknown> = {}): Record
      engines: { node: '^22.19.0 || >=24.0.0' },
      dsh: { bundle: { patch: './cordis.patch.yml' } },
      peerDependencies: {
--      '@deepseek-ai/cordis': '4.2.0-alpha.1',
--      '@deepseek-ai/dsh-host-webserver': '0.2.3-alpha.2',
+-      '@deepseek-ai/cordis': '4.2.0-alpha.2',
+-      '@deepseek-ai/dsh-host-webserver': '0.2.3-alpha.3',
 +      '@deepseek-ai/cordis': '4.0.5',
 +      '@deepseek-ai/dsh-host-webserver': '0.2.1-rc.3',
      },
      ...overrides,
    }
-diff --git b/tests/host/apply.spec.ts a/tests/host/apply.spec.ts
+diff --git a/tests/host/apply.spec.ts b/tests/host/apply.spec.ts
 index 8e96ce2..9d06ef5 100644
---- b/tests/host/apply.spec.ts
-+++ a/tests/host/apply.spec.ts
+--- a/tests/host/apply.spec.ts
++++ b/tests/host/apply.spec.ts
 @@ -45,11 +45,15 @@ describe('Host plugin apply', () => {
    it('uses the active package runner and protects routes with Host authentication', async () => {
      const ctx = new Context()
@@ -461,25 +477,25 @@ index 8e96ce2..9d06ef5 100644
      const webServer = new TestWebServer(ctx, '0.0.0.0')
      const fiber = ctx.plugin({
        name: Plugin.name,
-diff --git b/tests/install/installer.spec.ts a/tests/install/installer.spec.ts
-index f220dd2..6f38a05 100644
---- b/tests/install/installer.spec.ts
-+++ a/tests/install/installer.spec.ts
+diff --git a/tests/install/installer.spec.ts b/tests/install/installer.spec.ts
+index eb4b66e..6f38a05 100644
+--- a/tests/install/installer.spec.ts
++++ b/tests/install/installer.spec.ts
 @@ -14,8 +14,8 @@ const policy: ArchivePolicy = {
    maxUploadBytes: 1024 * 1024,
    maxExpandedBytes: 2 * 1024 * 1024,
    maxArchiveEntries: 100,
--  expectedHarnessVersion: '0.2.3-alpha.2',
--  expectedCordisVersion: '4.2.0-alpha.1',
+-  expectedHarnessVersion: '0.2.3-alpha.3',
+-  expectedCordisVersion: '4.2.0-alpha.2',
 +  expectedHarnessVersion: '0.2.1-rc.3',
 +  expectedCordisVersion: '4.0.5',
    allowedPackagePrefixes: [],
  }
 
-diff --git b/tests/install/profile-runner.spec.ts a/tests/install/profile-runner.spec.ts
+diff --git a/tests/install/profile-runner.spec.ts b/tests/install/profile-runner.spec.ts
 index bbd321c..3e587a2 100644
---- b/tests/install/profile-runner.spec.ts
-+++ a/tests/install/profile-runner.spec.ts
+--- a/tests/install/profile-runner.spec.ts
++++ b/tests/install/profile-runner.spec.ts
 @@ -4,7 +4,7 @@ import { runPluginCommand } from '@deepseek-ai/dsh-plugin-manager/operations'
  import { ProfilePackageRunner } from '../../src/install/profile-runner.js'
  vi.mock('@deepseek-ai/dsh-plugin-manager/operations', () => ({ runPluginCommand: vi.fn() }))
@@ -489,15 +505,15 @@ index bbd321c..3e587a2 100644
    packageManager: { command: '/app/electron', args: ['--expose-internals', '/app/pnpm.mjs'], env: { ELECTRON_RUN_AS_NODE: '1' } },
  }
 
-diff --git b/tests/packaging/structure.spec.ts a/tests/packaging/structure.spec.ts
-index bea0aa5..d03af26 100644
---- b/tests/packaging/structure.spec.ts
-+++ a/tests/packaging/structure.spec.ts
+diff --git a/tests/packaging/structure.spec.ts b/tests/packaging/structure.spec.ts
+index e1dd74b..d03af26 100644
+--- a/tests/packaging/structure.spec.ts
++++ b/tests/packaging/structure.spec.ts
 @@ -24,8 +24,8 @@ describe('DSH offline installer package structure', () => {
    it('declares independent Host, Web client, patch, and exact peer surfaces', () => {
      expect(packageJson).toMatchObject({
        name: 'dsh-offline-plugin-installer',
--      version: '0.10.0',
+-      version: '0.11.0',
 -      engines: { node: '^24.22.3 || >=26.13.1' },
 +      version: '0.9.0',
 +      engines: { node: '>=24.9.0' },
@@ -508,9 +524,9 @@ index bea0aa5..d03af26 100644
      })
      expect(packageJson.dependencies).toBeUndefined()
      expect(packageJson.peerDependencies).toMatchObject({
--      '@deepseek-ai/cordis': '4.2.0-alpha.1',
--      '@deepseek-ai/dsh-app-boot': '0.2.3-alpha.2',
--      '@deepseek-ai/dsh-host-webserver': '0.2.3-alpha.2',
+-      '@deepseek-ai/cordis': '4.2.0-alpha.2',
+-      '@deepseek-ai/dsh-app-boot': '0.2.3-alpha.3',
+-      '@deepseek-ai/dsh-host-webserver': '0.2.3-alpha.3',
 +      '@deepseek-ai/cordis': '4.0.5',
 +      '@deepseek-ai/dsh-app-boot': '0.2.1-rc.3',
 +      '@deepseek-ai/dsh-host-webserver': '0.2.1-rc.3',
@@ -521,7 +537,7 @@ index bea0aa5..d03af26 100644
      // package is needed only to build this plugin's TypeScript declarations.
      const slots = '@deepseek-ai/dsh-client-ui-slots'
      expect(packageJson.peerDependencies).not.toHaveProperty(slots)
--    expect(packageJson.devDependencies).toMatchObject({ [slots]: '0.2.3-alpha.2' })
+-    expect(packageJson.devDependencies).toMatchObject({ [slots]: '0.2.3-alpha.3' })
 +    expect(packageJson.devDependencies).toMatchObject({ [slots]: '0.2.1-rc.3' })
      for (const entry of ['lib/index.js', 'lib/client.js']) {
        expect(readFileSync(join(projectRoot, entry), 'utf8')).not.toContain(slots)
@@ -530,8 +546,8 @@ index bea0aa5..d03af26 100644
        'profile: web',
        'maxUploadBytes: 268435456',
        'installTimeoutMs: 300000',
--      'expectedHarnessVersion: 0.2.3-alpha.2',
--      'expectedCordisVersion: 4.2.0-alpha.1',
+-      'expectedHarnessVersion: 0.2.3-alpha.3',
+-      'expectedCordisVersion: 4.2.0-alpha.2',
 +      'expectedHarnessVersion: 0.2.1-rc.3',
 +      'expectedCordisVersion: 4.0.5',
      ]) expect(patch).toContain(fragment)

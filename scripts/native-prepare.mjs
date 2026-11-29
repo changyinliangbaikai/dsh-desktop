@@ -22,6 +22,7 @@ const env = {
 };
 const execute = (args, cwd = upstream) => pnpm(args, cwd, env);
 execute(['run', 'build', '--profile', 'local']);
+execute(['run', 'build:native', '--arch', 'x64'], app);
 execute(['exec', 'tsx', 'apps/desktop/scripts/pack-local-packages.ts', '--out', paths.packedDsh]);
 execute(['--dir', 'apps/desktop-host', 'pack', '--pack-destination', paths.packedDsh]);
 execute(['run', 'release:pack', '--family', 'vendor', '--out', paths.packedVendor]);

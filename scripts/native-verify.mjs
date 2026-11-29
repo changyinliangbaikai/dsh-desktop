@@ -27,6 +27,12 @@ assert.equal(metadata.main, 'lib/main.js');
 assert.deepEqual(readFileSync(join(unpacked, 'resources/tray.ico')), readFileSync(join(app, 'resources/tray-windows.ico')));
 assert.ok(!existsSync(join(unpacked, 'resources/app-update.yml')));
 assert.deepEqual(read('lib/main.js'), readFileSync(join(app, 'lib/main.js')));
+for (const file of ['shared-texture-hop.node', 'shared-texture-ingress.node', 'frame-forwarding.node', 'frame-forwarding.json']) {
+  const relative = `lib/native/win32-x64/${file}`;
+  const built = readFileSync(join(app, relative));
+  assert.deepEqual(read(relative), built, relative);
+  assert.deepEqual(readFileSync(join(unpacked, 'resources/app.asar.unpacked', relative)), built, relative);
+}
 assert.deepEqual(readFileSync(join(unpacked, nativeCliExecutable)), readFileSync(join(unpacked, intranetExecutable)));
 assert.deepEqual(readFileSync(join(unpacked, 'resources/runtime/cli/bin/dsh.cmd')), readFileSync(join(app, 'cli/dsh.cmd')));
 const nodeVersion = execFileSync(join(unpacked, intranetExecutable), ['-p', 'process.versions.node'], {
