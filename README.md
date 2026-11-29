@@ -116,6 +116,8 @@ sudo apt install ./Harness-Desktop-0.6.0-kylin.3-linux-x86_64.deb
 
 The `.deb` includes Electron, Node.js, pnpm, the published `@deepseek-ai/dsh@0.2.3-alpha.3` runtime, and offline installer `0.11.0`. The app starts an authenticated loopback Web profile and uses the existing `dsh-home` under its Electron user data directory. The offline installer appears in **Settings → Offline install** using the public settings section and Web route authentication. Rebuild archives declaring exact peers for an earlier Harness release before installing them on this version. Close the window to stop the Host and reopen the app to activate newly installed plugins.
 
+The Linux packaging lock verifies npm archive integrity. Its publication-age exceptions list the exact official Harness and Cordis package versions reviewed for this release.
+
 On the first launch after upgrading from kylin.1 or kylin.2, the official CLI updates the embedded installer in the existing Profile. The package retains the reviewed `0.9.0` and `0.10.0` archives at the paths that previous Profile file dependencies reference during this update.
 
 Build on Linux x86_64 with Node.js `24.22.3`, pnpm `11.7.0`, and the distro's native build tools. Run these commands from the Desktop repository.

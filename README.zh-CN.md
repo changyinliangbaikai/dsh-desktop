@@ -79,6 +79,8 @@ sudo apt install ./Harness-Desktop-0.6.0-kylin.3-linux-x86_64.deb
 
 安装包内置 Electron、Node.js、pnpm、官方已发布的 `@deepseek-ai/dsh@0.2.3-alpha.3` 和离线安装器 `0.11.0`。客户端启动经过认证的本机 Web Profile，沿用 Electron 用户数据目录中的 `dsh-home`。离线安装器接入 公开设置分区和 Web 路由鉴权，入口为“设置 → 离线安装”。声明旧版 Harness 精确 peer 的归档需要为当前版本重建。关闭窗口会停止 Host，重新打开客户端即可激活刚安装的插件。
 
+Linux 打包锁校验 npm 归档完整性。发布等待期的例外仅列出本轮核对过的官方 Harness 和 Cordis 相关包的精确版本。
+
 从 kylin.1 或 kylin.2 升级后，首次启动会通过官方 CLI 更新原 Profile 中的离线安装器。安装包保留经校验的 `0.9.0` 和 `0.10.0` 归档，供更新期间解析原 Profile 中的文件依赖。
 
 在 Linux x86_64 构建机上准备 Node.js `24.22.3`、pnpm `11.7.0` 和发行版的原生编译工具，在 Desktop 仓库中运行以下命令。
