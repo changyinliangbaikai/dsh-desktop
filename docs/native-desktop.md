@@ -63,7 +63,9 @@ reintroducing the requirement. No missing-peer check is suppressed in Desktop.
 The rc.2 base adds web-deepseek-api, which registers both API search and API
 fetch. The generated base disables this row and web-search-deepseek; the default
 HTTP fetch provider remains enabled. The four tool presets still exclude
-web_search. Regression coverage rejects missing, renamed and duplicate provider
+web_search. The PTC preset selects the `run_code` entry. The final-layout check
+reads the generated program SDK to confirm that its bindings include
+`web_fetch` and exclude `web_search`. Regression coverage rejects missing, renamed and duplicate provider
 rows, so a changed upstream shape requires review before packaging.
 
 

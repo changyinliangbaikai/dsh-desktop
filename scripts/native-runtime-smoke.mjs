@@ -14,6 +14,8 @@ const fromRuntime = name => import(pathToFileURL(runtimeRequire.resolve(name)).h
 const { initProfile, loadProfileDirectory, loadLayeredEnv } = await fromRuntime('@deepseek-ai/dsh-app-boot');
 const { PROFILE_TEMPLATES } = await fromRuntime('@deepseek-ai/dsh-official-bundles');
 const { runProfile } = await fromRuntime('@deepseek-ai/dsh/profile-boot');
+const { RUN_CODE_NAME } = await fromRuntime('@deepseek-ai/dsh-tools');
+const { ToolStep } = await fromRuntime('@deepseek-ai/dsh-tools/pipeline');
 const profileDir = join(process.env.DSH_HOME, 'profiles', 'desktop');
 mkdirSync(profileDir, { recursive: true });
 initProfile(profileDir, PROFILE_TEMPLATES.web.bundles);
@@ -75,10 +77,22 @@ try {
       setup: async agentCtx => { await ctx.agentPresets.mount(agentCtx, id); },
     });
     try {
-      const names = ctx.tools.getAll(handle.agent).map(tool => tool.name);
+      const { agent } = handle;
+      const toolStep = ToolStep.capture(ctx.tools, agent);
+      const names = toolStep.declarations.map(tool => tool.name);
       assert.ok(!names.includes('web_search'), `${id} must not expose web_search`);
-      if (id !== 'minimal') assert.ok(names.includes('web_fetch'), `${id} must preserve web_fetch`);
-      evidence.push({ preset: id, webSearch: false, webFetch: names.includes('web_fetch'), tools: names.length });
+      let webFetch = names.includes('web_fetch');
+      if (id === 'ptc') {
+        assert.deepEqual(names, [RUN_CODE_NAME], 'PTC must expose its program entry');
+        const prompt = await ctx.systemPrompt.assemble({ scope: agent, agent, toolStep });
+        const sdk = prompt.sections.find(section => section.name === 'tools:sdk')?.text;
+        const bindings = /^interface ToolArgsMap \{\n([\s\S]*?)\n\}$/mu.exec(sdk ?? '')?.[1];
+        assert.ok(bindings, 'PTC must declare the callable program bindings');
+        assert.doesNotMatch(bindings, /^ {2}web_search\??:/mu, 'PTC programs must not expose web_search');
+        webFetch = /^ {2}web_fetch\??:/mu.test(bindings);
+      }
+      if (id !== 'minimal') assert.ok(webFetch, `${id} must preserve web_fetch`);
+      evidence.push({ preset: id, webSearch: false, webFetch, tools: names.length });
     } finally { await handle.dispose(); }
   }
   result = { web: 'passed', presets: evidence,
